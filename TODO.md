@@ -1,0 +1,1 @@
+* make `::model_name` to `#model_name` in form helpers.
