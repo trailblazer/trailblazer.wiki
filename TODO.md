@@ -5,3 +5,7 @@
 
 # URL helpers
 * instead of `admin_order_path` and `order_path`, decorate and do `order.path` in both views.
+
+# Contracts
+
+* work on making Reform a contract validator, too, and integrate that with disposable/AR.
