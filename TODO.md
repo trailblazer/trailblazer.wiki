@@ -12,4 +12,8 @@
 * work on making Reform a contract validator, too, and integrate that with disposable/AR.
 
 # Cache
-cache keys for controller/cells/data and mechanism to expire them 
+cache keys for controller/cells/data and mechanism to expire them
+
+# Cronjobs/Bg
+
+run separate server instance and trigger via HTTP instead of rails/runner, which always causes trouble (gemsets, ...)
