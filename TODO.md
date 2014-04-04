@@ -1,5 +1,10 @@
 * make `::model_name` to `#model_name` in form helpers.
 
+# Persistance
+
+AR models should contain has_many and friends, only. The only public API will be #update_attribute (NO validations, NO callbacks).
+
+
 # FormBuilder
 * detect nested attributes without `respond_to?(:songs_attributes=)`
 
