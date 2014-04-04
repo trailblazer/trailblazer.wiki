@@ -2,8 +2,13 @@
 
 # Persistance
 
-AR models should contain has_many and friends, only. The only public API will be #update_attribute (NO validations, NO callbacks).
+AR models should contain has_many and friends, only. The only public API will be #update_attribute (NO validations, NO callbacks). This is a private class and not allowed to be used outside the Facade.
 
+Facades will wrap the data object and only allow finders and the low-level `#update_attributes`. These models can be used for hard-core modifications.
+
+A Reform::Contract will validate the data and send it to the Facade (optional).
+
+A Workflow will handle callbacks (optional), one class per context.
 
 # FormBuilder
 * detect nested attributes without `respond_to?(:songs_attributes=)`
