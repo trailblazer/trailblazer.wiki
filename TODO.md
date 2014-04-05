@@ -16,6 +16,7 @@ A Workflow will handle callbacks (optional), one class per context.
 # URL helpers
 * instead of `admin_order_path` and `order_path`, decorate and do `order.path` in both views.
 * complain/warn when passing in options (eg format) that doesn't work
+* simplify polymorphic URL generation (`polymorphic_routes` is just horrible).
 
 # Contracts
 
