@@ -1,0 +1,1 @@
+Easier to upgrade Rails as it is decoupled.
