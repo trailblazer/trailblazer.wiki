@@ -23,6 +23,8 @@ class Wallpaper < ActiveRecord::Base
 ```
 
 
+## File Structure
+
 See what changed 
 
 ```
