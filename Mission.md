@@ -21,3 +21,14 @@ class Wallpaper < ActiveRecord::Base
   after_validation :copy_errors
   delegate :to_s, :to => :source
 ```
+
+
+See what changed 
+
+```
+# Changes to be committed:
+#       new file:   app/cells/comment/emoticon_selector.haml
+#       new file:   app/cells/comment/fields.haml
+#       modified:   app/cells/comment/show.html.haml
+#       modified:   app/cells/comment_cell.rb
+```
