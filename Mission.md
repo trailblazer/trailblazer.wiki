@@ -26,6 +26,7 @@ class Wallpaper < ActiveRecord::Base
 ## File Structure
 
 See what changed 
+More efficient commits (..."i was working on the "comments" concept").
 
 ```
 # Changes to be committed:
