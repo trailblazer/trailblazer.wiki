@@ -35,3 +35,7 @@ More efficient commits (..."i was working on the "comments" concept").
 #       modified:   app/cells/comment/show.html.haml
 #       modified:   app/cells/comment_cell.rb
 ```
+
+## Helpers
+
+We still have helpers. However, they're instance method of a cell.
