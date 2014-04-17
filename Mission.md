@@ -1,3 +1,6 @@
+Trailblazer is for you if models should be simplistic data containers, business happens in separate classes, partials and helpers become object-oriented and predictable, you're never gonna use callbacks, observers, nested_attributes and filters in models but in separate abstraction layers.
+
+
 * Software is about structure. Rails gives you a basic convention but not any structure. Code usually goes to the three "MVC" assets.
 * Build software "concept-oriented" instead of designing code around database tables. This is reflected in the optional new file layout, class names, etc.
 * Concepts will also help you find related assets and code. Rails was intended to provide that but failed by design.
