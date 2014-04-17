@@ -39,3 +39,52 @@ More efficient commits (..."i was working on the "comments" concept").
 ## Helpers
 
 We still have helpers. However, they're instance method of a cell.
+
+
+Not
+```ruby
+class Comment < ActiveRecord::Base
+  include ActionView::Helpers::DateHelper # time_ago_in_words
+  attr_accessible :author_attributes, :body, :commentable_id, :commentable_type, :parent_id, :inbox, :subject
+  belongs_to :author, :class_name => 'Profile'
+  belongs_to :commentable, :polymorphic => true, :counter_cache => true
+  belongs_to :parent, :class_name => 'Comment'
+  has_one :user, :through => :author
+  has_many :flags, :as => :flaggable, :dependent => :destroy
+  has_many :likes, :as => :likeable, :dependent => :delete_all
+  has_many :readings, :as => :readable, :dependent => :delete_all
+  has_many :responses, :class_name => 'Comment', :foreign_key => 'parent_id', :include => :author, :dependent => :delete_all
+  accepts_nested_attributes_for :author
+  validate :ensure_topic_open, :on => :create, :if => :forum?
+  validates :author, :body, :presence => true, :unless => :notification?
+  validates :subject, :presence => true, :if => :inbox?
+  before_validation :set_commentable, :if => :parent, :on => :create
+  after_create :touch_forum, :if => :forum_or_staff_forum?
+  after_create :mark_read_by_author, :if => :forum?
+  after_create :update_activity, :if => :group?
+  after_create :increment_topic_posts_count, :if => :forum?, :unless => :removed?
+  after_update :increment_topic_posts_count, :if => [:forum?, :removed_changed?], :unless => :removed?
+  after_update :decrement_topic_posts_count, :if => [:forum?, :removed_changed?, :removed?]
+  after_update :delete_notifications, :if => [:removed_changed?, :removed?]
+  after_destroy :delete_notifications
+  after_destroy :decrement_topic_posts_count, :if => :forum?, :unless => :removed?
+  delegate :to_s, :to => :summary
+  delegate :update_activity, :to => :commentable
+  scope :forum, where(:commentable_type => 'Topic')
+  scope :inbox, where(:inbox => true)
+  scope :list, where(:parent_id => nil, :removed => false).order("comments.created_at desc")
+  scope :profile_inbox, lambda { |profile|
+    where(:inbox => true, :commentable_type => 'Profile', :commentable_id => profile,
+          :removed => false, :removed_by_recipient => false).
+    order("comments.`read` asc, comments.created_at desc, comments.id desc")
+  }
+  scope :not_removed, where(:removed => false)
+  class << self
+    alias_method :published, :not_removed
+  end
+  scope :profile, where(:inbox => false)
+  scope :read, where(:read => true)
+  scope :recent, order('created_at desc')
+  scope :roots, where(:parent_id => nil)
+  scope :unread, where(:read => false)
+```
