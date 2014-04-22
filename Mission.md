@@ -30,6 +30,15 @@ class Wallpaper < ActiveRecord::Base
 
 ## File Structure
 
+app
+├── concepts
+│   ├── comment
+│   │   ├── cell.rb
+│   │   ├── views
+│   │   │   ├── show.haml
+│   │   │   ├── list.haml
+
+See what changed 
 See what changed 
 More efficient commits (..."i was working on the "comments" concept").
 
