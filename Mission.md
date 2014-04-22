@@ -38,6 +38,12 @@ app
 │   │   ├── views
 │   │   │   ├── show.haml
 │   │   │   ├── list.haml
+│   │   ├── form.rb
+│   │   ├── form
+│   │   │   ├── admin.rb
+│   │   ├── twin.rb
+│   │   ├── persistance.rb
+│   │   ├── representer
 ```
 
 See what changed 
