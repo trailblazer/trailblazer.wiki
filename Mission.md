@@ -57,6 +57,10 @@ More efficient commits (..."i was working on the "comments" concept").
 #       modified:   app/cells/comment_cell.rb
 ```
 
+## Views
+
+Named comment.haml since all other content should be rendered with representers. Hence no need for `.html` ending.
+
 ## Helpers
 
 We still have helpers. However, they're instance method of a cell.
