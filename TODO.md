@@ -28,3 +28,7 @@ cache keys for controller/cells/data and mechanism to expire them
 # Cronjobs/Bg
 
 run separate server instance and trigger via HTTP instead of rails/runner, which always causes trouble (gemsets, ...)
+
+# Explicit Autoloader
+
+Instead of hoping that a constant is missing and triggers `const_missing`, go through directories and simply call `autoload`. (`Comment::Cell`).
