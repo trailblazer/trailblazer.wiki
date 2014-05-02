@@ -32,3 +32,7 @@ run separate server instance and trigger via HTTP instead of rails/runner, which
 # Explicit Autoloader
 
 Instead of hoping that a constant is missing and triggers `const_missing`, go through directories and simply call `autoload`. (`Comment::Cell`).
+
+# Validations
+
+Rewrite ActiveModel::Validation and make it less coupled to objects and usable without ActiveSupport.
