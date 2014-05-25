@@ -1,5 +1,15 @@
 * make `::model_name` to `#model_name` in form helpers.
 
+# Generators
+
+´´´ruby
+    config.generators.stylesheets = false
+    config.generators.javascripts = false
+    config.generators.helper      = false
+´´´
+
+Or --skip-helper --skip-assets
+
 # Persistance
 
 AR models should contain has_many and friends, only. The only public API will be #update_attribute (NO validations, NO callbacks). This is a private class and not allowed to be used outside the Facade.
