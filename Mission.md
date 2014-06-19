@@ -113,3 +113,43 @@ class Comment < ActiveRecord::Base
   scope :roots, where(:parent_id => nil)
   scope :unread, where(:read => false)
 ```
+
+# Operational Domain Layer
+
+As usual, you're free to design your domain layer as you like. Trailblazer offers you several layers to accomplish your business logic goals with as little code as possible while exposing a minimal API.
+
+The Operational Domain Layer was designed with the conclusion that a system should have well-defined entry points to change state.
+
+This not only reduces code, as your interfaces get reusable for forms, console, tests (e.g. as factories), JSON or XML APIs, and so on. It also makes your API more stable.
+
+Consider the following ActiveRecord domain:
+
+Controller:
+
+```ruby
+comment = Comment.new
+comment.update_attributes(params[:comment])
+comment.author = current_user
+comment.save
+```
+
+In best case, this code works for both JSON and a form processing request.
+
+This code then gets copied when working on the console (unless refactored into an ugly model method).
+
+You definitely repeat this pattern in a factory
+
+```ruby
+Comment.make!(author: current_user)
+```
+
+Basically, you're doing the same thing everywhere. This is because of ActiveRecord's API that exposes more than 100 methods per model - which makes it pretty tempting to use them everywhere.
+
+Domain code usually gets encapsulated in an Operation in Trailblazer.
+
+```ruby
+Comment::Operation::Create.flow(..)
+```
+
+This is reusable everywhere you need this domain concern. Trailblazer gives you basic CRUD Operations for free, you decide what granularity you want for you API.
+
