@@ -58,3 +58,7 @@ Rewrite ActiveModel::Validation and make it less coupled to objects and usable w
         route :review
         def review
     ```
+
+# Controller
+
+* No controller tests anymore but real integration tests that simply assure the Operation/Endpoint gets the correct values. This verifies that 1. the routing works and 2. the parameters come in correctly. Everything else is in the Op test.
