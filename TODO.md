@@ -46,3 +46,15 @@ Instead of hoping that a constant is missing and triggers `const_missing`, go th
 # Validations
 
 Rewrite ActiveModel::Validation and make it less coupled to objects and usable without ActiveSupport.
+
+# Routing 
+
+* Allow adding routes in the controller
+ 
+    ```ruby
+      class Comment::Controller < ..
+        route :comments
+
+        route :review
+        def review
+    ```
