@@ -22,6 +22,7 @@ A Workflow will handle callbacks (optional), one class per context.
 
 # FormBuilder
 * detect nested attributes without `respond_to?(:songs_attributes=)`
+* No more wrapper like `params[:profile]` when building the form, make it exactly as when writing an API.
 
 # URL helpers
 * instead of `admin_order_path` and `order_path`, decorate and do `order.path` in both views.
