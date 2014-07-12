@@ -26,6 +26,10 @@ class Comment < ActiveRecord::Base # this is no requirement at all.
       def run(params)
         validate(Comment.new, params) do
           # save
+
+          # run additional Operation
+          # run service
+          # run hooks
         end
       end
 
