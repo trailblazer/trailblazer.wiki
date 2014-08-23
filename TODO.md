@@ -63,3 +63,20 @@ Rewrite ActiveModel::Validation and make it less coupled to objects and usable w
 # Controller
 
 * No controller tests anymore but real integration tests that simply assure the Operation/Endpoint gets the correct values. This verifies that 1. the routing works and 2. the parameters come in correctly. Everything else is in the Op test.
+
+
+# Responders
+
+```ruby
+    def to_format
+      if get? || !has_errors? || response_overridden?
+        default_render
+      else
+        display_errors
+      end
+    rescue ActionView::MissingTemplate => e
+      api_behavior(e)
+    end
+```
+
+I find it wrong to try rendering the template, if that fails, got to `api_behaviour`. This way, when I have `show.haml` and render a JSON show, it tries to render the haml template (because no .html). It feels clumsy to initiate the rendering stack for that.
