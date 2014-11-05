@@ -1,4 +1,4 @@
-## Manually inheriting
+## Manual inheritance
 
 You can always assign contract and representer manually.
 ```ruby
