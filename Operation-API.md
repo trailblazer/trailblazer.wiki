@@ -11,3 +11,13 @@ class Update < Create
   end
 end
 ```
+
+
+```ruby
+self.contract_class = Thing::Create::Contract
+contract do .. end # manual definition
+contract ClassName, arbitrary: arguments # TODO: implement me.
+
+self.policy_class = Thing::Policy
+self.policy Thing::Policy, :create?
+```
