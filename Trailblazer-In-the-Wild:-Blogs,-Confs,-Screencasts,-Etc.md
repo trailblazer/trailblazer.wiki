@@ -20,4 +20,6 @@
    * **[Rails Pacific 2014 Taiwan](https://www.youtube.com/watch?v=ofC5RA-FmL8)** - Trailblazer A New Architecture For Rails by Nick Sutterer
 *  
 
+## Demo Apps
+* **[Trailblazer Book demo with Slim & Rspec](https://github.com/sebabouche/traildemo)** - github repo by Sebastian Nicolaidis
 ## Screencasts
