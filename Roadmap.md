@@ -1,4 +1,4 @@
-## 2.1
+Operation (2.0.x)
 
 ### Railway Tracing
 
@@ -24,7 +24,7 @@ Typing the incoming arguments will reduce stupid `NilError` exceptions and missi
 
 ### Outgoing Contracts
 
-Aka *artifact contract*. Similar to ingoing, we could also allow specifying what has to be provided by a step.
+Aka *artifact contract*. Similar to ingoing, we could also allow specifying what has to be **provided by a step** (or an entire operation).
 
 ```ruby
 # @signature (User current_user:)
@@ -34,6 +34,27 @@ class MyCallable
 ```
 
 This is super helpful in big projects to enforce protocols for developer working on steps in isolation. Currently, this can only be done via operation tests (which is great, but this throws errors earlier).
+
+### Evaluation Context
+
+We will separate control flow and implementation even more. E.g., many users implement operations defining the flow, and have Elixir-like functional modules to implement what's going to happen.
+
+```ruby
+module MyImplementation
+module_function
+  def model!(options, **)
+
+  end
+
+  # ... more here.
+end
+```
+
+When running an operation, this will be injectable. 
+
+```ruby
+Create.(params, "context": MyImplementation)
+```
 
 ### TODOS
 
