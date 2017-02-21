@@ -70,7 +70,7 @@ We started work on BPMN support for Trailblazer with activities, deciders, proce
 
 Currently, this is under development and will be provided as a paid gem.
 
-
+<img src="https://raw.githubusercontent.com/trailblazer/trailblazer.github.io/f6/images/Screenshot_2017-02-21_10-02-12.png">
 
 ### TODOS
 
