@@ -64,6 +64,14 @@ An exception will be thrown for failed operations when using it as a factory.
 
 We also want to provide better factory support for input hashes, as well as "traits" from FactoryGirl.
 
+### Workflows and State Machine
+
+We started work on BPMN support for Trailblazer with activities, deciders, processes, suspend/resume for inter-request handling, and more. This will replace complex workflow hacks in Ruby with a generated circuit that then uses a Ruby state machine to execute the workflow.
+
+Currently, this is under development and will be provided as a paid gem.
+
+
+
 ### TODOS
 
 * Allow a `Policy::Result` function or something to interpret the result the way you need it, e.g. by adding custom messages. This would be cool if we had nested pipelines (we have them, but I want to get 2.0 out the door).
