@@ -22,6 +22,8 @@ class MyCallable
 
 Typing the incoming arguments will reduce stupid `NilError` exceptions and missing or wrong parameter handing to a minimum. Behind the scenes, we can easily implement that with `dry-types`.
 
+https://github.com/trailblazer/trailblazer/issues/169
+
 ### Outgoing Contracts
 
 Aka *artifact contract*. Similar to ingoing, we could also allow specifying what has to be **provided by a step** (or an entire operation).
@@ -71,6 +73,12 @@ We started work on BPMN support for Trailblazer with activities, deciders, proce
 Currently, this is under development and will be provided as a paid gem.
 
 <img src="https://raw.githubusercontent.com/trailblazer/trailblazer.github.io/f6/images/Screenshot_2017-02-21_10-02-12.png">
+
+### Generators
+
+We want generators for Trailblazer, operations, contracts, etc. However, these need to be decoupled from Rails, probably using the `thor` gem and `trailblazer-cells` for rendering files.
+
+https://github.com/trailblazer/trailblazer-rails/pull/45
 
 ### TODOS
 
