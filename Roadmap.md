@@ -74,6 +74,10 @@ Currently, this is under development and will be provided as a paid gem.
 
 <img src="https://raw.githubusercontent.com/trailblazer/trailblazer.github.io/f6/images/Screenshot_2017-02-21_10-02-12.png">
 
+### Endpoint
+
+The `trailblazer-endpoint` gem is not finished, yet, and should have more cases covered. It needs users that actively contribute back with their experiences and knowledge.
+
 ### Generators
 
 We want generators for Trailblazer, operations, contracts, etc. However, these need to be decoupled from Rails, probably using the `thor` gem and `trailblazer-cells` for rendering files.
