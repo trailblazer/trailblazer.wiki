@@ -19,4 +19,36 @@ class Thing::Create < Trailblazer::Operation # Thing::Create is the "main" opera
 end
 ```
 
-Note: If you implement both operations in separate files, e.g. `new.rb` and `create.rb`, and use the `Nested` macro, you may run into loading order issues, because `create.rb` is loaded before `new.rb`. However, I think the presented solution expresses the semantic connection between `New` and `Create` in an acceptable manner.
+**Note:** If you implement both operations in separate files, e.g. `new.rb` and `create.rb`, and use the `Nested` macro, you may run into loading order issues, because `create.rb` is loaded before `new.rb`. However, I think the presented solution expresses the semantic connection between `New` and `Create` in an acceptable manner.
+
+## Database transactions
+`Wrap` and `Rescue` can be combined to implement a database transaction block with rollback functionality.
+
+```
+# app/lib/my_app/default_transaction.rb
+
+class MyApp::DefaultTransaction
+    extend Uber::Callable
+
+    def self.call( * )
+      Sequel::Model.db.transaction( isolation: :committed, rollback: :reraise ) do
+        yield
+      end
+    end
+end
+
+# app/concepts/thing/operation/transaction_operation.rb
+
+class Thing::TransactionalOperation < Trailblazer::Operation
+    step Rescue( Sequel::Rollback ) {               # Rollback exception is catched, thus this step will deviate to the left
+      step Wrap( MyApp::DefaultTransaction ) {      # Wrap code in transaction block
+        step :do_something
+        step :do_some_other_thing
+
+        failure -> ( * ) { raise Sequel::Rollback } # If anything goes wrong, the db transaction shall be rolled back
+      }
+    }
+
+    failure :handle_failed_transaction              # Rescue block deviated to the left
+end
+```
