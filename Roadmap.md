@@ -58,6 +58,17 @@ When running an operation, this will be injectable.
 Create.(params, "context": MyImplementation)
 ```
 
+### Options/Skills Object
+
+Should the options object have a `Struct`-like API?
+
+```ruby
+options.keys
+options[:current_user]
+options["current_user"]
+options.current_user
+```
+
 ### Testing
 
 `rspec-trailblazer` and `trailblazer-development` will introduce better matchers for testing operations without having to clutter tests with assertions.
