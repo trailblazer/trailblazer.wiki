@@ -1,4 +1,8 @@
-# Operation (2.0.x)
+# Operation (2.1.x)
+
+## Generic Error object
+
+Maintain a mutable generic object that collects all errors (also in the contract).
 
 ### Railway Tracing
 
