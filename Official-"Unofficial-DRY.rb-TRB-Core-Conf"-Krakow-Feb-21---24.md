@@ -3,3 +3,4 @@
 * dry-v and dry-types in transform
 * generic interface for hash mutations (for DSLs), e.g. `Activity#[]`)
 * Beer.
+- "Async" flow execution with Kafka
