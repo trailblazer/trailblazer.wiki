@@ -4,3 +4,4 @@
 * generic interface for hash mutations (for DSLs), e.g. `Activity#[]`)
 * Beer.
 - "Async" flow execution with Kafka
+* using Karafka as the event engine for `workflow`.
